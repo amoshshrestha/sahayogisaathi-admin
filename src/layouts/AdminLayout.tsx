@@ -28,14 +28,6 @@ import { usePendingCount } from "../hooks/usePendingCount";
 import { logoutAdmin, refreshAdminSession } from "../services/auth/authService";
 import { ENQUIRIES_CHANGED_EVENT, getPendingEnquiryCount } from "../services/enquiry/enquiryService";
 
-// ========================================
-// ADMIN LAYOUT
-//
-// The staff portal shell from the design:
-// a navy sidebar (a drawer on phones), the
-// top bar, and the page.
-// ========================================
-
 const ICONS: Record<NavIcon, LucideIcon> = {
   dashboard: LayoutDashboard,
   enquiries: Inbox,
@@ -53,8 +45,6 @@ const ICONS: Record<NavIcon, LucideIcon> = {
   logs: History,
 };
 
-// A count shown beside a link, keyed by
-// its path, e.g. new enquiries.
 type Badges = Record<string, number>;
 
 function SidebarLink({ link, badge = 0 }: { link: NavLinkItem; badge?: number }) {
@@ -98,9 +88,6 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  // Picks up a role or permissions changed
-  // since login, and signs out an account
-  // that was deleted.
   useEffect(() => {
     refreshAdminSession().catch((error: unknown) => {
       if (axios.isAxiosError(error) && error.response?.status === 401) {
@@ -184,7 +171,6 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       <div className="flex min-h-screen">
         {sidebar}
 
-        {/* Phone drawer backdrop */}
         <div
           aria-hidden="true"
           onClick={() => setDrawerOpen(false)}

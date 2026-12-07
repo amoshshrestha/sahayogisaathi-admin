@@ -13,10 +13,6 @@ import type { Enquiry } from "../../services/enquiry/enquiryService";
 import { toggleTaskDone, type Task } from "../../services/task/taskService";
 import { statusTone } from "../enquiries/EnquiriesAdmin";
 
-// ========================================
-// STAT CARD
-// ========================================
-
 function Stat({
   to,
   icon: Icon,
@@ -50,7 +46,6 @@ function Stat({
   );
 }
 
-// "14 Sep" for a "2026-09-14" day key.
 const shortDay = (key: string) =>
   new Date(`${key}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 

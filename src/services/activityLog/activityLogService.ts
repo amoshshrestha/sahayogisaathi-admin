@@ -6,24 +6,7 @@ import type {
   ActivityLogQuery,
 } from "./activityLog.types";
 
-// ========================================
-// API CONFIGURATION
-//
-// Both routes need activityLogs.view.
-// There is no write route: the API
-// records entries by itself.
-// ========================================
-
 const ACTIVITY_LOG_API = "/api/activity-logs";
-
-// ========================================
-// GET ONE PAGE OF LOGS
-//
-// GET /api/activity-logs
-//
-// Newest first. Blank filters are sent as
-// "" and ignored by the API.
-// ========================================
 
 export const getActivityLogs = async (
   query: ActivityLogQuery
@@ -36,15 +19,6 @@ export const getActivityLogs = async (
 
   return response.data;
 };
-
-// ========================================
-// GET FILTER OPTIONS
-//
-// GET /api/activity-logs/filters
-//
-// The admins who appear in the log, and
-// the pages and actions to filter by.
-// ========================================
 
 export const getActivityLogFilters =
   async (): Promise<ActivityLogFilters> => {

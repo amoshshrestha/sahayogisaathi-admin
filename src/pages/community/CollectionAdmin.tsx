@@ -37,7 +37,7 @@ export default function CollectionAdmin({ kind }: { kind: Kind }) {
     catch (error) { toast.error(getApiErrorMessage(error, `Unable to load ${kind}`)); }
     finally { setLoading(false); }
   };
-  useEffect(() => { load(); /* kind is a stable page prop */ }, [kind]);
+  useEffect(() => { load(); }, [kind]);
 
   const update = (key: keyof Draft, value: string | number | boolean) => setDraft((old) => ({ ...old, [key]: value }));
   const startNew = () => { setEditing(null); setDraft({ ...emptyDraft }); setFormOpen(true); };

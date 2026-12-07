@@ -50,20 +50,12 @@ import {
   validate,
 } from "../../utils/validation";
 
-// ========================================
-// FORM DEFAULTS
-// ========================================
-
 const EMPTY_FORM: AdminUserPayload = {
   name: "",
   email: "",
   role: "staff",
   password: "",
 };
-
-// ========================================
-// SHARED INPUT STYLE
-// ========================================
 
 const inputClass =
   "w-full rounded-xl border border-[#16404D]/20 bg-soft px-4 py-3 text-sm outline-none focus:border-[#16404D] disabled:cursor-not-allowed disabled:opacity-60";
@@ -76,8 +68,6 @@ export default function UsersAdmin() {
 
   const canManage = allowed.view;
 
-  // Its own permission, apart from
-  // adminUsers.update.
   const canChangePassword =
     usePermissions("adminPasswords").update;
 
@@ -86,8 +76,6 @@ export default function UsersAdmin() {
   const isSuperAdmin =
     session?.role === SUPER_ADMIN_ROLE;
 
-  // Every role, for the role picker and
-  // the badges.
   const [roles, setRoles] = useState<
     Role[]
   >([]);
@@ -105,25 +93,18 @@ export default function UsersAdmin() {
   const [formOpen, setFormOpen] =
     useState(false);
 
-  // Null while adding a new user.
   const [editingId, setEditingId] =
     useState<string | null>(null);
 
   const [saving, setSaving] =
     useState(false);
 
-  // The user awaiting delete
-  // confirmation. Null means the dialog
-  // is closed.
   const [userToDelete, setUserToDelete] =
     useState<AdminUser | null>(null);
 
   const [deleting, setDeleting] =
     useState(false);
 
-  // The user whose password is being
-  // changed. Null means the dialog is
-  // closed.
   const [
     userForPassword,
     setUserForPassword,
@@ -150,11 +131,6 @@ export default function UsersAdmin() {
     roles.find((role) => role.key === key)
       ?.name ?? key;
 
-  // Only a super admin hands out Super
-  // Admin, and nobody hands out a role
-  // with more access than their own. The
-  // API refuses both; this keeps them out
-  // of the picker.
   const assignableRoles = roles.filter(
     (role) =>
       isSuperAdmin ||
@@ -166,9 +142,6 @@ export default function UsersAdmin() {
         ))
   );
 
-  // The role being edited stays listed even
-  // when it is not assignable, so the
-  // picker never shows a blank.
   const roleOptions =
     assignableRoles.some(
       (role) => role.key === form.role
@@ -181,15 +154,9 @@ export default function UsersAdmin() {
           ...assignableRoles,
         ];
 
-  // Super admin accounts are managed by
-  // super admins only.
   const canTouch = (user: AdminUser) =>
     isSuperAdmin ||
     user.role !== SUPER_ADMIN_ROLE;
-
-  // ============================
-  // FETCH
-  // ============================
 
   const fetchUsers = async () => {
     try {
@@ -228,13 +195,7 @@ export default function UsersAdmin() {
     }
   }, [canManage]);
 
-  // ============================
-  // FORM
-  // ============================
-
   const openAddForm = () => {
-    // Staff when the picker has it,
-    // otherwise its first role.
     const defaultRole =
       assignableRoles.find(
         (role) => role.key === "staff"
@@ -280,17 +241,11 @@ export default function UsersAdmin() {
     }));
   };
 
-  // ============================
-  // SAVE
-  // ============================
-
   const handleSubmit = async () => {
     const error = validate(form, {
       name: ["Name", [required()]],
       email: ["Email", [required(), email()]],
       role: ["Role", [required()]],
-      // Set on create only; editing has
-      // its own Change Password action.
       ...(editingId
         ? {}
         : {
@@ -360,13 +315,6 @@ export default function UsersAdmin() {
     }
   };
 
-  // ============================
-  // DELETE
-  //
-  // Asking happens in the dialog; this
-  // only runs once the admin confirms.
-  // ============================
-
   const confirmDelete = async () => {
     if (!userToDelete) {
       return;
@@ -399,16 +347,10 @@ export default function UsersAdmin() {
         )
       );
 
-      // Dialog stays open so the admin can
-      // retry.
     } finally {
       setDeleting(false);
     }
   };
-
-  // ============================
-  // CHANGE PASSWORD
-  // ============================
 
   const openPasswordForm = (
     user: AdminUser
@@ -485,10 +427,6 @@ export default function UsersAdmin() {
     }
   };
 
-  // ============================
-  // ROW PIECES
-  // ============================
-
   const roleBadge = (user: AdminUser) => (
     <span
       className={`inline-block rounded-full px-4 py-1 text-xs uppercase tracking-[1px] ${
@@ -541,9 +479,6 @@ export default function UsersAdmin() {
               },
             ]
           : []),
-        // The API refuses deleting
-        // yourself; hiding it saves the
-        // round trip.
         ...(!allowed.delete ||
         !canTouch(user) ||
         user._id === currentUserId
@@ -562,10 +497,6 @@ export default function UsersAdmin() {
       ]}
     />
   );
-
-  // ============================
-  // COLUMNS
-  // ============================
 
   const columns: TableColumn<AdminUser>[] = [
     {
@@ -610,10 +541,6 @@ export default function UsersAdmin() {
     },
   ];
 
-  // ============================
-  // UI
-  // ============================
-
   if (!canManage) {
     return (
       <div className="rounded-3xl bg-surface px-6 py-14 text-center shadow-sm">
@@ -631,7 +558,6 @@ export default function UsersAdmin() {
 
   return (
     <div>
-      {/* HEADER */}
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -660,8 +586,6 @@ export default function UsersAdmin() {
         )}
       </div>
 
-      {/* TABLE */}
-
       <CustomTable
         className="mt-10"
         columns={columns}
@@ -677,10 +601,6 @@ export default function UsersAdmin() {
         mobileBadge={roleBadge}
         mobileActions={renderActions}
       />
-
-      {/* ============================ */}
-      {/* ADD / EDIT                   */}
-      {/* ============================ */}
 
       <DialogBox
         open={formOpen}
@@ -702,8 +622,6 @@ export default function UsersAdmin() {
             ? "Update Admin User"
             : "Add Admin User"
         }
-        // A half filled form should not
-        // vanish on a stray click.
         closeOnBackdrop={false}
       >
         <div className="grid gap-4 md:grid-cols-2">
@@ -777,8 +695,6 @@ export default function UsersAdmin() {
             </select>
           </FormField>
 
-          {/* Editing changes the password
-              through Change Password. */}
           {!editingId && (
             <FormField
               label="Password"
@@ -803,10 +719,6 @@ export default function UsersAdmin() {
           )}
         </div>
       </DialogBox>
-
-      {/* ============================ */}
-      {/* CHANGE PASSWORD              */}
-      {/* ============================ */}
 
       <DialogBox
         open={Boolean(userForPassword)}
@@ -863,10 +775,6 @@ export default function UsersAdmin() {
           </FormField>
         </div>
       </DialogBox>
-
-      {/* ============================ */}
-      {/* DELETE CONFIRMATION          */}
-      {/* ============================ */}
 
       <DialogBox
         open={Boolean(userToDelete)}

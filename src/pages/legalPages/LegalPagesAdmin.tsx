@@ -9,14 +9,6 @@ import { usePermissions } from "../../hooks/useAuth";
 import { getApiErrorMessage } from "../../services/base/api";
 import { legalPageService, type LegalPage } from "../../services/resources/resourceService";
 
-// ========================================
-// LEGAL PAGES
-//
-// Privacy and Disclaimer, linked from the
-// website footer. Plain text: a blank
-// line starts a new paragraph.
-// ========================================
-
 export default function LegalPagesAdmin() {
   const allowed = usePermissions("legalPages");
 

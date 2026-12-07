@@ -1,36 +1,8 @@
-// ========================================
-// VALIDATION
-//
-// One set of rules for every admin form.
-// A page describes its fields once and
-// gets back the first message to show:
-//
-//   const error = validate(form, {
-//     name: ["Name", [required()]],
-//     price: ["Price", [required(), number({ min: 0 })]],
-//   });
-//
-//   if (error) {
-//     toast.error(error);
-//     return;
-//   }
-//
-// Every rule except `required` passes an
-// empty value, so optional fields are only
-// checked once the admin fills them in.
-// ========================================
 
-// A rule returns a message when the value
-// fails, nothing when it passes. `label`
-// is the field name used in the message.
 export type Rule = (
   value: unknown,
   label: string
 ) => string | undefined;
-
-// ========================================
-// HELPERS
-// ========================================
 
 const isEmpty = (value: unknown) =>
   value === undefined ||
@@ -42,10 +14,6 @@ const isEmpty = (value: unknown) =>
 
 const asText = (value: unknown) =>
   String(value).trim();
-
-// ========================================
-// TEXT RULES
-// ========================================
 
 export const required =
   (message?: string): Rule =>
@@ -80,15 +48,9 @@ export const pattern =
       ? message
       : undefined;
 
-// ========================================
-// FORMAT RULES
-// ========================================
-
 const EMAIL_REGEX =
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Digits with optional +, spaces, dashes
-// and brackets; 7 to 15 digits in total.
 const PHONE_REGEX = /^\+?[\d\s\-()]+$/;
 
 export const email =
@@ -136,7 +98,6 @@ export const url =
         return undefined;
       }
     } catch {
-      // Falls through to the message.
     }
 
     return (
@@ -144,13 +105,6 @@ export const url =
       `${label} must be a valid URL.`
     );
   };
-
-// ========================================
-// NUMBER RULES
-//
-// Form inputs hold numbers as strings, so
-// these accept either and parse first.
-// ========================================
 
 type NumberOptions = {
   min?: number;
@@ -204,10 +158,6 @@ export const number =
     return undefined;
   };
 
-// ========================================
-// FILE RULES
-// ========================================
-
 export const IMAGE_TYPES = [
   "image/jpeg",
   "image/png",
@@ -243,12 +193,6 @@ export const validImage =
     return undefined;
   };
 
-// ========================================
-// RUNNERS
-// ========================================
-
-// Checks one value, e.g. a file picked
-// outside the form state.
 export const validateField = (
   value: unknown,
   label: string,
@@ -265,14 +209,10 @@ export const validateField = (
   return undefined;
 };
 
-// Field name -> [label, rules]. Only the
-// fields listed are checked, in order.
 export type Schema<T> = Partial<
   Record<keyof T, [string, Rule[]]>
 >;
 
-// Returns the first failing message, in
-// the order the schema lists the fields.
 export const validate = <T extends object>(
   values: T,
   schema: Schema<T>

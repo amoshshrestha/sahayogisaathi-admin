@@ -25,14 +25,30 @@ api.interceptors.request.use(
   }
 );
 
-// ========================================
-// ERROR MESSAGE
-//
-// Every API failure comes back as
-// { message }, so this pulls out
-// something worth showing the admin
-// instead of a generic "failed".
-// ========================================
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const isLoginRequest =
+      error.config?.url === "/api/auth/login";
+
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 401 &&
+      !isLoginRequest &&
+      localStorage.getItem("adminToken")
+    ) {
+      localStorage.removeItem("adminToken");
+      localStorage.removeItem("adminEmail");
+      localStorage.removeItem("adminSession");
+
+      if (window.location.pathname !== "/login") {
+        window.location.replace("/login");
+      }
+    }
+
+    return Promise.reject(error);
+  }
+);
 
 export function getApiErrorMessage(
   error: unknown,
@@ -43,8 +59,6 @@ export function getApiErrorMessage(
       message?: string;
     }>(error)
   ) {
-    // No response at all: the request never
-    // reached the server.
     if (!error.response) {
       return "Cannot reach the server. Check that the backend is running.";
     }

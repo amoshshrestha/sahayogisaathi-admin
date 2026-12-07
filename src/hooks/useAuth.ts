@@ -10,14 +10,6 @@ import type {
   PermissionAction,
 } from "../services/auth/auth.types";
 
-// ========================================
-// SESSION HOOKS
-//
-// The signed-in account, kept current:
-// a component re-renders when the session
-// refreshes with new permissions.
-// ========================================
-
 export function useAdminSession(): AdminSummary | null {
   return useSyncExternalStore(
     subscribeAdminSession,
@@ -25,11 +17,6 @@ export function useAdminSession(): AdminSummary | null {
   );
 }
 
-// What the signed-in account may do with
-// one resource:
-//
-//   const allowed = usePermissions("blogs");
-//   {allowed.create && <button>Add</button>}
 export function usePermissions(
   resource: string
 ): Record<PermissionAction, boolean> {

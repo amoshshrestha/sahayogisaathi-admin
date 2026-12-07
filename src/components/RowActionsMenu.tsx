@@ -8,78 +8,36 @@ import {
 
 import { createPortal } from "react-dom";
 
-// ========================================
-// ROW ACTIONS MENU
-//
-// The three dot button every list row uses
-// instead of a strip of Edit / Delete
-// buttons. Pages describe the actions;
-// this file owns the look and the open /
-// close behaviour.
-//
-// The dropdown is rendered in a portal on
-// document.body with fixed coordinates.
-// CustomTable clips its rows (the shell is
-// rounded and hides overflow, the desktop
-// body scrolls sideways), so a menu
-// positioned inside the cell would be cut
-// off on the last rows and on narrow
-// screens.
-// ========================================
-
-// ========================================
-// ACTION
-// ========================================
-
 export type RowActionTone =
   | "default"
   | "success"
   | "danger";
 
 export type RowAction = {
-  // Unique among the actions. React key
-  // only, never shown.
   key: string;
 
   label: string;
 
   onSelect: () => void;
 
-  // Shown before the label. A character
-  // like "✎" is enough; there is no icon
-  // package in this project.
   icon?: ReactNode;
 
   tone?: RowActionTone;
 
   disabled?: boolean;
 
-  // Draws a hairline above this action, to
-  // keep a destructive item away from the
-  // rest.
   dividerBefore?: boolean;
 };
-
-// ========================================
-// PROPS
-// ========================================
 
 export type RowActionsMenuProps = {
   actions: RowAction[];
 
-  // The row is mid request. The button is
-  // disabled and pulses.
   busy?: boolean;
 
-  // Screen reader name for the button.
   label?: string;
 
   className?: string;
 };
-
-// ========================================
-// THEME
-// ========================================
 
 const TONE: Record<
   RowActionTone,
@@ -94,20 +52,11 @@ const TONE: Record<
   danger: "text-red-600 hover:bg-red-50",
 };
 
-// Matches the menu width below (w-44), and
-// is needed before the menu exists so the
-// first paint lands in the right place.
 const MENU_WIDTH = 176;
 
-// Breathing room between the button and
-// the menu, and against the viewport edge.
 const GAP = 8;
 
 const EDGE = 12;
-
-// ========================================
-// COMPONENT
-// ========================================
 
 export default function RowActionsMenu({
   actions,
@@ -131,15 +80,6 @@ export default function RowActionsMenu({
 
   const menuRef =
     useRef<HTMLDivElement | null>(null);
-
-  // ======================================
-  // POSITION
-  //
-  // Measured after the menu renders so we
-  // know its real height, then flipped
-  // above the button when the space below
-  // runs out.
-  // ======================================
 
   useLayoutEffect(() => {
     if (!open) {
@@ -173,10 +113,6 @@ export default function RowActionsMenu({
           rect.top - GAP - height
         );
 
-    // The right edge of the button lines
-    // up with the right edge of the menu,
-    // then is pulled back inside the
-    // viewport when that would overflow.
     const left = Math.min(
       Math.max(
         EDGE,
@@ -189,15 +125,6 @@ export default function RowActionsMenu({
 
     setPosition({ top, left });
   }, [open]);
-
-  // ======================================
-  // CLOSE
-  //
-  // Outside click, Escape, and any scroll
-  // or resize: the menu is fixed, so it
-  // would drift away from its row instead
-  // of following it.
-  // ======================================
 
   useEffect(() => {
     if (!open) {
@@ -247,8 +174,6 @@ export default function RowActionsMenu({
       close
     );
 
-    // Capture, so a scroll inside the
-    // table body counts too.
     window.addEventListener(
       "scroll",
       close,
@@ -279,8 +204,6 @@ export default function RowActionsMenu({
     };
   }, [open]);
 
-  // Nothing to show, rather than a button
-  // that opens an empty card.
   if (actions.length === 0) {
     return null;
   }
@@ -288,8 +211,6 @@ export default function RowActionsMenu({
   return (
     <div
       className={`inline-flex ${className}`}
-      // Rows can be clickable; opening the
-      // menu must not open the row too.
       onClick={(event) =>
         event.stopPropagation()
       }
@@ -343,9 +264,6 @@ export default function RowActionsMenu({
               top: position?.top ?? 0,
               left: position?.left ?? 0,
 
-              // Hidden for the measuring
-              // pass, so the menu never
-              // flashes in the corner.
               visibility: position
                 ? "visible"
                 : "hidden",

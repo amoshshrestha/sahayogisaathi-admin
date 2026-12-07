@@ -5,18 +5,6 @@ import { homePath } from "../config/navigation";
 import { useAdminSession } from "../hooks/useAuth";
 import type { Permission } from "../services/auth/auth.types";
 
-// ========================================
-// REQUIRE PERMISSION
-//
-// Shows a page only to accounts whose
-// role grants `permission`; everyone else
-// gets a short "no access" note instead
-// of a page full of failed requests.
-//
-// The API enforces the same permission —
-// this only saves a confusing screen.
-// ========================================
-
 type RequirePermissionProps = {
   permission?: Permission;
   children: ReactNode;
@@ -28,9 +16,6 @@ export default function RequirePermission({
 }: RequirePermissionProps) {
   const session = useAdminSession();
 
-  // No session yet (saved before roles
-  // existed): let the page load while the
-  // layout refreshes it.
   if (
     !permission ||
     !session ||
@@ -53,13 +38,6 @@ export default function RequirePermission({
     </div>
   );
 }
-
-// ========================================
-// HOME REDIRECT
-//
-// "/" and unknown URLs: the first page in
-// the sidebar this account can open.
-// ========================================
 
 export function HomeRedirect() {
   const session = useAdminSession();

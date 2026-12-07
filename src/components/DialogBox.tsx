@@ -8,30 +8,6 @@ import {
 
 import LoadingSpinner from "./LoadingSpinner";
 
-// ========================================
-// DIALOG BOX
-//
-// One modal shell for the whole admin
-// panel: add forms, edit forms, details,
-// confirmations.
-//
-// Pages supply the body; this file owns
-// the overlay, the panel, the header, the
-// footer buttons and the close behaviour.
-//
-// Pass `onSubmit` and the body is wrapped
-// in a <form>, so Enter saves and browser
-// validation runs before onSubmit fires.
-// ========================================
-
-// ========================================
-// THEME
-//
-// Kept in one place so a colour change
-// lands on every dialog at once. Mirrors
-// the tokens CustomTable uses.
-// ========================================
-
 const THEME = {
   overlay:
     "fixed inset-0 z-[100] flex items-center justify-center bg-[#17324d]/50 p-4 backdrop-blur-[3px]",
@@ -60,13 +36,6 @@ const THEME = {
     "rounded-lg bg-[#DC2626] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-50",
 };
 
-// ========================================
-// SIZE
-//
-// Most add/edit forms want "md". A wide
-// form with two columns wants "lg".
-// ========================================
-
 const SIZE_CLASS = {
   sm: "max-w-md",
   md: "max-w-xl",
@@ -77,36 +46,20 @@ const SIZE_CLASS = {
 export type DialogBoxSize =
   keyof typeof SIZE_CLASS;
 
-// ========================================
-// PROPS
-// ========================================
-
 export type DialogBoxProps = {
   open: boolean;
 
   onClose: () => void;
 
-  // ---- Header ----
-
-  // Small pink line above the title,
-  // e.g. "Management".
   eyebrow?: string;
 
   title: string;
 
   description?: string;
 
-  // ---- Body ----
-
   children: ReactNode;
 
   size?: DialogBoxSize;
-
-  // ---- Footer ----
-  //
-  // Leave `footer` empty to get the default
-  // cancel + confirm pair. Pass your own
-  // node to take over the row completely.
 
   footer?: ReactNode;
 
@@ -114,43 +67,22 @@ export type DialogBoxProps = {
 
   cancelLabel?: string;
 
-  // Omit to hide the confirm button, e.g.
-  // for a read-only details dialog. Ignored
-  // when `onSubmit` is set, since the button
-  // submits the form instead.
   onConfirm?: () => void;
 
-  // Turns the body into a <form>. The
-  // confirm button becomes its submit
-  // button.
   onSubmit?: () => void;
 
-  // Disables the buttons and swaps the
-  // confirm label while saving.
   submitting?: boolean;
 
   submittingLabel?: string;
 
   confirmDisabled?: boolean;
 
-  // Paints the confirm button red, for
-  // destructive actions.
   destructive?: boolean;
 
-  // ---- Behaviour ----
-
-  // Both default to true. Turn them off for
-  // a dialog the admin must resolve, so a
-  // stray click cannot discard a half
-  // filled form.
   closeOnBackdrop?: boolean;
 
   closeOnEscape?: boolean;
 };
-
-// ========================================
-// COMPONENT
-// ========================================
 
 export default function DialogBox({
   open,
@@ -175,17 +107,7 @@ export default function DialogBox({
   const panelRef =
     useRef<HTMLDivElement | null>(null);
 
-  // Ties the panel to its heading for
-  // screen readers.
   const titleId = useId();
-
-  // ======================================
-  // ESCAPE TO CLOSE
-  //
-  // Listening on the document rather than
-  // the panel, so the key works before
-  // anything inside is focused.
-  // ======================================
 
   useEffect(() => {
     if (!open || !closeOnEscape) {
@@ -213,13 +135,6 @@ export default function DialogBox({
     };
   }, [open, closeOnEscape, onClose]);
 
-  // ======================================
-  // LOCK BACKGROUND SCROLL
-  //
-  // Without this the page behind the
-  // overlay scrolls under the dialog.
-  // ======================================
-
   useEffect(() => {
     if (!open) {
       return;
@@ -237,13 +152,6 @@ export default function DialogBox({
     };
   }, [open]);
 
-  // ======================================
-  // FOCUS THE PANEL
-  //
-  // So the dialog is where the keyboard
-  // lands, not the page behind it.
-  // ======================================
-
   useEffect(() => {
     if (open) {
       panelRef.current?.focus();
@@ -253,10 +161,6 @@ export default function DialogBox({
   if (!open) {
     return null;
   }
-
-  // ======================================
-  // SUBMIT
-  // ======================================
 
   const handleSubmit = (
     event: FormEvent
@@ -269,13 +173,6 @@ export default function DialogBox({
   const showConfirm = Boolean(
     onConfirm || onSubmit
   );
-
-  // ======================================
-  // FOOTER
-  //
-  // The default pair. `footer` replaces it
-  // entirely when provided.
-  // ======================================
 
   const defaultFooter = (
     <div className="flex flex-wrap justify-end gap-3">
@@ -324,17 +221,8 @@ export default function DialogBox({
     </div>
   );
 
-  // ======================================
-  // PANEL CONTENTS
-  //
-  // Header and footer stay put; only the
-  // body scrolls, so a long form never
-  // pushes its buttons off screen.
-  // ======================================
-
   const body = (
     <>
-      {/* HEADER */}
 
       <div className="flex items-start justify-between gap-4 px-6 pt-6">
         <div>
@@ -383,13 +271,9 @@ export default function DialogBox({
         </button>
       </div>
 
-      {/* BODY */}
-
       <div className="flex-1 overflow-y-auto px-6 py-6">
         {children}
       </div>
-
-      {/* FOOTER */}
 
       <div className="border-t border-[#16404D]/10 px-6 py-5">
         {footer ?? defaultFooter}
@@ -412,9 +296,6 @@ export default function DialogBox({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        // The overlay closes on click, so
-        // stop clicks inside the panel from
-        // bubbling up to it.
         onClick={(event) =>
           event.stopPropagation()
         }

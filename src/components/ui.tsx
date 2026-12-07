@@ -4,15 +4,6 @@ import { toast } from "react-toastify";
 import { getApiErrorMessage } from "../services/base/api";
 import LoadingSpinner from "./LoadingSpinner";
 
-// ========================================
-// SHARED UI
-//
-// Small pieces every staff portal page
-// uses, styled after the staff portal in
-// the design (breadcrumb, heading row,
-// status pills, panels).
-// ========================================
-
 export const inputClass =
   "w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-[#16404D] focus:ring-3 focus:ring-[#16404D]/12 disabled:cursor-not-allowed disabled:opacity-60";
 
@@ -23,12 +14,6 @@ export const secondaryButton =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-[#16404D] transition hover:border-[#16404D] hover:bg-blush disabled:cursor-not-allowed disabled:opacity-50";
 
 export const panelClass = "rounded-xl border border-line bg-surface";
-
-// ========================================
-// PAGE HEADER
-// "Sahayogi Sathi / Enquiries" over the title,
-// with the page's main action on the right.
-// ========================================
 
 export function PageHeader({
   crumb,
@@ -55,10 +40,6 @@ export function PageHeader({
   );
 }
 
-// ========================================
-// STATUS PILL
-// ========================================
-
 const TONES = {
   blue: "bg-[#eaf3f0] text-[#16404D] dark:bg-[#16404D]/25 dark:text-[#92d5b7]",
   green: "bg-[#eaf3f0] text-[#16404D] dark:bg-[#16404D]/30 dark:text-[#86efac]",
@@ -77,11 +58,6 @@ export function Pill({ tone = "grey", children }: { tone?: Tone; children: React
     </span>
   );
 }
-
-// ========================================
-// TOGGLE
-// A labelled switch for yes/no fields.
-// ========================================
 
 export function Toggle({
   checked,
@@ -110,13 +86,6 @@ export function Toggle({
   );
 }
 
-// ========================================
-// UPLOAD FIELD
-// A URL box with an Upload button beside
-// it: staff can paste a link or upload a
-// file. Shows a preview for images.
-// ========================================
-
 export function UploadField({
   value,
   onChange,
@@ -130,8 +99,6 @@ export function UploadField({
   upload: (file: File) => Promise<string>;
   accept: string;
   placeholder?: string;
-  // Image shown when the value is blank,
-  // e.g. the photo the website ships with.
   preview?: { fallback?: string } | false;
 }) {
   const fileRef = useRef<HTMLInputElement | null>(null);
@@ -188,7 +155,6 @@ export function UploadField({
   );
 }
 
-// "31 May 2026"
 export function formatDate(value: string | null | undefined): string {
   if (!value) return "—";
   const date = new Date(value);
@@ -201,7 +167,6 @@ export function formatDate(value: string | null | undefined): string {
   });
 }
 
-// "12 Jun, 10:42"
 export function formatDateTime(value: string): string {
   return new Date(value).toLocaleString("en-GB", {
     day: "numeric",
@@ -212,8 +177,6 @@ export function formatDateTime(value: string): string {
   });
 }
 
-// "2026-10-14" for <input type="date">,
-// on Nepal's calendar day.
 export function toDateInput(value: string | null | undefined): string {
   if (!value) return "";
   return new Intl.DateTimeFormat("en-CA", {

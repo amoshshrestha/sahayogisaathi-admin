@@ -5,30 +5,6 @@ import type {
 
 import LoadingSpinner from "./LoadingSpinner";
 
-// ========================================
-// CUSTOM TABLE
-//
-// One table for the whole admin panel, so
-// every list page shares the same shell,
-// header, spacing, empty state and mobile
-// behaviour.
-//
-// Pages describe their columns; this file
-// owns the look.
-//
-// Desktop renders a real <table>. Mobile
-// renders the same columns as stacked
-// label/value cards, because a 10 column
-// table is unreadable on a phone.
-// ========================================
-
-// ========================================
-// THEME
-//
-// Kept in one place so a colour change
-// lands everywhere at once.
-// ========================================
-
 const THEME = {
   shell:
     "overflow-hidden rounded-xl border border-line bg-surface",
@@ -47,22 +23,12 @@ const THEME = {
   strong: "text-ink",
 };
 
-// ========================================
-// COLUMN
-//
-// `render` receives the whole row, so a
-// column can show anything: text, a badge,
-// an image, an action menu.
-// ========================================
-
 export type TableColumnAlign =
   | "left"
   | "center"
   | "right";
 
 export type TableColumn<T> = {
-  // Unique among the columns. Used as the
-  // React key only, never shown.
   key: string;
 
   header: ReactNode;
@@ -74,49 +40,27 @@ export type TableColumn<T> = {
 
   align?: TableColumnAlign;
 
-  // Any CSS width, e.g. "120px" or "20%".
   width?: string;
 
   headerClassName?: string;
 
   cellClassName?: string;
 
-  // Drop this column from the mobile card.
-  // Useful for row-number or drag handles
-  // that mean nothing on a phone.
   hideOnMobile?: boolean;
 
-  // Label shown beside the value on mobile.
-  // Falls back to `header` when it is a
-  // plain string.
   mobileLabel?: string;
 };
-
-// ========================================
-// ROW EXTRAS
-//
-// Anything a page wants on the row element
-// itself. `className` is appended to the
-// table's own row classes rather than
-// replacing them.
-// ========================================
 
 export type RowExtraProps =
   HTMLAttributes<HTMLElement> & {
     draggable?: boolean;
   };
 
-// ========================================
-// PROPS
-// ========================================
-
 export type CustomTableProps<T> = {
   columns: TableColumn<T>[];
 
   rows: T[];
 
-  // Stable identity per row. Prefer the
-  // document id over the array index.
   rowKey: (
     row: T,
     rowIndex: number
@@ -126,18 +70,12 @@ export type CustomTableProps<T> = {
 
   loadingMessage?: string;
 
-  // ---- Empty state ----
-
   emptyIcon?: ReactNode;
 
   emptyTitle?: string;
 
   emptyMessage?: string;
 
-  // ---- Desktop ----
-
-  // Below this the table scrolls sideways
-  // instead of squashing the columns.
   minWidth?: string;
 
   onRowClick?: (
@@ -145,21 +83,10 @@ export type CustomTableProps<T> = {
     rowIndex: number
   ) => void;
 
-  // Extra attributes for the row element:
-  // drag handlers, a highlight class, data
-  // attributes. Applied to the <tr> on
-  // desktop and to the card on mobile, so
-  // a page can make its rows sortable
-  // without owning the whole table.
   rowProps?: (
     row: T,
     rowIndex: number
   ) => RowExtraProps;
-
-  // ---- Mobile card ----
-  //
-  // The card header. Without these the card
-  // is just the label/value list.
 
   mobileTitle?: (row: T) => ReactNode;
 
@@ -169,28 +96,14 @@ export type CustomTableProps<T> = {
 
   mobileBadge?: (row: T) => ReactNode;
 
-  // Pinned to the top right of each card,
-  // beside the badge. This is where the
-  // three dot menu goes: a card has no
-  // Actions column to put it in.
   mobileActions?: (row: T) => ReactNode;
 
-  // Pinned to the bottom of each card, for
-  // anything wider than the menu.
   mobileFooter?: (row: T) => ReactNode;
 
-  // ---- Extras ----
-
-  // Sits below the rows on both layouts.
-  // Pagination goes here.
   footer?: ReactNode;
 
   className?: string;
 };
-
-// ========================================
-// ALIGNMENT
-// ========================================
 
 const alignClass = (
   align: TableColumnAlign = "left"
@@ -206,14 +119,6 @@ const alignClass = (
   return "text-left";
 };
 
-// ========================================
-// MOBILE LABEL
-//
-// Only a string header can double as the
-// label. A custom node (say a checkbox)
-// cannot, so that column goes unlabelled.
-// ========================================
-
 const mobileLabelFor = <T,>(
   column: TableColumn<T>
 ) => {
@@ -227,14 +132,6 @@ const mobileLabelFor = <T,>(
 
   return "";
 };
-
-// ========================================
-// STATE MESSAGES
-//
-// Loading and empty are rendered once and
-// shared by both layouts, so the two never
-// drift apart.
-// ========================================
 
 type StateMessageProps = {
   icon?: ReactNode;
@@ -274,10 +171,6 @@ function StateMessage({
   );
 }
 
-// ========================================
-// COMPONENT
-// ========================================
-
 export default function CustomTable<T>({
   columns,
   rows,
@@ -303,14 +196,6 @@ export default function CustomTable<T>({
   const mobileColumns = columns.filter(
     (column) => !column.hideOnMobile
   );
-
-  // ======================================
-  // LOADING / EMPTY
-  //
-  // Both replace the rows entirely, so we
-  // skip the table shell and show one
-  // message instead of an empty grid.
-  // ======================================
 
   if (loading || isEmpty) {
     return (
@@ -348,9 +233,6 @@ export default function CustomTable<T>({
 
   return (
     <div className={className}>
-      {/* ================================ */}
-      {/* MOBILE                           */}
-      {/* ================================ */}
 
       <div className="grid gap-4 md:hidden">
         {rows.map((row, rowIndex) => {
@@ -381,7 +263,6 @@ export default function CustomTable<T>({
                 : ""
             } ${extraClassName}`}
           >
-            {/* CARD HEADER */}
 
             {(mobileTitle ||
               mobileBadge ||
@@ -420,8 +301,6 @@ export default function CustomTable<T>({
               </div>
             )}
 
-            {/* LABEL / VALUE LIST */}
-
             <div
               className={`mt-4 space-y-2 text-sm ${THEME.muted}`}
             >
@@ -457,8 +336,6 @@ export default function CustomTable<T>({
               )}
             </div>
 
-            {/* CARD FOOTER */}
-
             {mobileFooter && (
               <div className="mt-5">
                 {mobileFooter(row)}
@@ -470,10 +347,6 @@ export default function CustomTable<T>({
 
         {footer}
       </div>
-
-      {/* ================================ */}
-      {/* DESKTOP                          */}
-      {/* ================================ */}
 
       <div
         className={`hidden md:block ${THEME.shell}`}

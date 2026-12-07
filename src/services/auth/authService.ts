@@ -12,9 +12,6 @@ const TOKEN_KEY = "adminToken";
 const EMAIL_KEY = "adminEmail";
 const SESSION_KEY = "adminSession";
 
-// Components reading the session through
-// useAdminSession re-render when it
-// changes.
 const listeners = new Set<() => void>();
 
 const notify = () =>
@@ -29,15 +26,6 @@ export function subscribeAdminSession(
     listeners.delete(listener);
   };
 }
-
-// ========================================
-// LOGIN
-//
-// POST /api/auth/login
-//
-// Any account with an admin panel role
-// can sign in.
-// ========================================
 
 export async function loginAdmin(
   data: LoginPayload
@@ -78,15 +66,6 @@ export function isAdminLoggedIn() {
   );
 }
 
-// ========================================
-// SESSION
-//
-// Who is signed in, with their role and
-// permissions. Null for a session saved
-// before roles existed, until
-// refreshAdminSession fills it in.
-// ========================================
-
 function saveSession(admin: AdminSummary) {
   localStorage.setItem(
     SESSION_KEY,
@@ -101,9 +80,6 @@ function saveSession(admin: AdminSummary) {
   notify();
 }
 
-// Parsed once per change, so every read
-// between changes returns the same object
-// (useSyncExternalStore needs that).
 let cachedRaw: string | null = null;
 let cachedSession: AdminSummary | null =
   null;
@@ -139,8 +115,6 @@ export function hasPermission(
   );
 }
 
-// can("blogs", "delete") reads better at
-// a call site than the raw string.
 export function can(
   resource: string,
   action: PermissionAction
@@ -149,17 +123,6 @@ export function can(
     `${resource}.${action}`
   );
 }
-
-// ========================================
-// REFRESH SESSION
-//
-// GET /api/auth/me
-//
-// Picks up a role or permissions another
-// admin changed since this login. Throws
-// on 401, e.g. when the account was
-// deleted.
-// ========================================
 
 export async function refreshAdminSession(): Promise<AdminSummary> {
   const response = await api.get<{

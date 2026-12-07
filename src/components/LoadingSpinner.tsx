@@ -1,14 +1,3 @@
-// ========================================
-// LOADING SPINNER
-//
-// A ring that spins in the current text
-// colour, so it fits a pink button, a
-// white overlay or plain text alike.
-//
-// Give it a `label` when it stands alone;
-// leave it out when text beside it
-// already says what is loading.
-// ========================================
 
 const SIZE_CLASS = {
   sm: "h-4 w-4 border-2",

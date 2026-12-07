@@ -3,17 +3,6 @@ import {
   type InputHTMLAttributes,
 } from "react";
 
-// ========================================
-// PASSWORD INPUT
-//
-// A password field with an eye button
-// that shows or hides what was typed.
-// Takes every normal <input> prop except
-// `type`; `className` styles the input
-// itself (leave room on the right for the
-// button, e.g. pr-12).
-// ========================================
-
 type PasswordInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   "type"

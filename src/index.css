@@ -1,19 +1,5 @@
 @import "tailwindcss";
 
-/* ========================================
-   THEME
-
-   Pages use these names (bg-surface,
-   text-ink …) instead of fixed hex
-   colours, so switching theme only flips
-   the variables below. The .dark class on
-   <html> is set by utils/theme.ts.
-
-   Warm cream work surfaces, deep teal navigation
-   and soft aqua accents preserve the original
-   Sahayogi Sathi beige-and-teal identity.
-   ======================================== */
-
 @custom-variant dark (&:where(.dark, .dark *));
 
  :root {
@@ -83,7 +69,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Light-only status pills, toned down on dark. */
 .dark .bg-green-100 { background-color: rgb(22 101 52 / 0.35); }
 .dark .text-green-700 { color: #86efac; }
 .dark .bg-gray-100 { background-color: rgb(255 255 255 / 0.08); }
@@ -103,7 +88,6 @@ body {
 .dark .bg-violet-50 { background-color: rgb(106 79 191 / 0.25); }
 .dark .text-violet-700 { color: #c4b5fd; }
 
-/* Chart bars grow in once, as in the design. */
 @keyframes grow-y {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
@@ -116,7 +100,5 @@ body {
   }
 }
 
-
-/* Sahayogi Sathi original beige-and-teal identity, shared with the public website. */
 :root { --brand-deep-teal: #16404D; --brand-aqua: #A6CDC6; --brand-mint: #86B6A6; --brand-cream: #FAF7ED; --brand-warm: #FBF5DD; }
 .dark { --brand-deep-teal: #0e2931; --brand-aqua: #6eaaa0; --brand-mint: #86B6A6; --brand-cream: #10252b; --brand-warm: #1c3035; }

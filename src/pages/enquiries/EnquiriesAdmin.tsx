@@ -33,7 +33,6 @@ import {
   type Owner,
 } from "../../services/enquiry/enquiryService";
 
-// The design's status colours.
 export function statusTone(status: EnquiryStatus): Tone {
   switch (status) {
     case "New":
@@ -74,8 +73,6 @@ export default function EnquiriesAdmin() {
   const [type, setType] = useState("All");
   const [view, setView] = useState<View>("list");
 
-  // Detail dialog: the enquiry and the
-  // edits not yet saved.
   const [selected, setSelected] = useState<Enquiry | null>(null);
   const [draft, setDraft] = useState({ status: "New" as EnquiryStatus, owner: "", notes: "", type: "General enquiry" as EnquiryType });
   const [saving, setSaving] = useState(false);
@@ -98,7 +95,6 @@ export default function EnquiriesAdmin() {
     }
   }, [search, status, type]);
 
-  // Typing waits a moment before asking.
   useEffect(() => {
     const timer = window.setTimeout(load, 250);
     return () => window.clearTimeout(timer);
@@ -115,7 +111,6 @@ export default function EnquiriesAdmin() {
     setDraft({ status: enquiry.status, owner: enquiry.owner?._id ?? "", notes: enquiry.notes, type: enquiry.type });
   };
 
-  // ?open=<id> from the dashboard.
   useEffect(() => {
     const id = searchParams.get("open");
     if (!id || loading) return;
@@ -233,7 +228,6 @@ export default function EnquiriesAdmin() {
     { key: "actions", header: "", align: "right", width: "60px", hideOnMobile: true, render: actions },
   ];
 
-  // Sized to their options, beside the search box.
   const selectClass = `${inputClass.replace("w-full", "")} w-auto`;
 
   return (
@@ -336,7 +330,6 @@ export default function EnquiriesAdmin() {
         )}
       </div>
 
-      {/* DETAIL */}
       <DialogBox
         open={Boolean(selected)}
         onClose={() => setSelected(null)}
@@ -378,7 +371,6 @@ export default function EnquiriesAdmin() {
                     setDraft({
                       ...draft,
                       owner: event.target.value,
-                      // Picking an owner moves a new enquiry along the board.
                       status: event.target.value && draft.status === "New" ? "Assigned" : draft.status,
                     })
                   }>
@@ -412,7 +404,6 @@ export default function EnquiriesAdmin() {
         )}
       </DialogBox>
 
-      {/* MANUAL */}
       <DialogBox
         open={manualOpen}
         onClose={() => setManualOpen(false)}
@@ -457,7 +448,6 @@ export default function EnquiriesAdmin() {
         </div>
       </DialogBox>
 
-      {/* DELETE */}
       <DialogBox
         open={Boolean(toDelete)}
         onClose={() => setToDelete(null)}

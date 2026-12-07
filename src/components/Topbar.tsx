@@ -7,21 +7,11 @@ import type { AdminSummary } from "../services/auth/auth.types";
 
 import { toggleTheme, useTheme } from "../utils/theme";
 
-// ========================================
-// TOPBAR
-//
-// Sits above every admin page: a few
-// shortcut links on the left, the theme
-// toggle and the profile menu on the
-// right. The sidebar keeps the full list.
-// ========================================
-
 type TopbarProps = {
   session: AdminSummary | null;
 
   onLogout: () => void;
 
-  // Opens the sidebar drawer on phones.
   onOpenMenu?: () => void;
 };
 
@@ -35,10 +25,6 @@ const initialsOf = (name: string) =>
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase())
     .join("") || "?";
-
-// ========================================
-// THEME TOGGLE
-// ========================================
 
 function ThemeToggle() {
   const theme = useTheme();
@@ -60,8 +46,6 @@ function ThemeToggle() {
       className={iconButton}
     >
       {isDark ? (
-        // Sun: shown in dark mode, switches
-        // to light.
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -76,7 +60,6 @@ function ThemeToggle() {
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
         </svg>
       ) : (
-        // Moon: shown in light mode.
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -93,13 +76,6 @@ function ThemeToggle() {
     </button>
   );
 }
-
-// ========================================
-// PROFILE MENU
-//
-// Closes on an outside click, on Escape
-// and after choosing an item.
-// ========================================
 
 function ProfileMenu({
   session,
@@ -291,10 +267,6 @@ function ProfileMenu({
   );
 }
 
-// ========================================
-// TOPBAR
-// ========================================
-
 export default function Topbar({
   session,
   onLogout,
@@ -302,7 +274,6 @@ export default function Topbar({
 }: TopbarProps) {
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-4 border-b border-[#16404D]/10 bg-surface/90 px-4 backdrop-blur md:px-7">
-      {/* LEFT: title on phones, shortcuts on wider screens */}
 
       <div className="flex items-center gap-3 md:hidden">
         <button
@@ -351,8 +322,6 @@ export default function Topbar({
           </NavLink>
         ))}
       </nav>
-
-      {/* RIGHT */}
 
       <div className="flex items-center gap-2">
         <ThemeToggle />

@@ -28,8 +28,6 @@ export default function Login() {
         password,
       });
 
-      // "/" sends each role to the first
-      // page it can open.
       navigate("/");
     } catch (error: any) {
       console.error(error);

@@ -22,10 +22,6 @@ import type {
   ActivityLogQuery,
 } from "../../services/activityLog/activityLog.types";
 
-// ========================================
-// DEFAULTS
-// ========================================
-
 const PAGE_SIZE = 25;
 
 const EMPTY_QUERY: ActivityLogQuery = {
@@ -39,13 +35,7 @@ const EMPTY_QUERY: ActivityLogQuery = {
   to: "",
 };
 
-// How long typing in the search box waits
-// before asking the API.
 const SEARCH_DELAY_MS = 300;
-
-// ========================================
-// LABELS
-// ========================================
 
 const ACTIONS: Record<
   ActivityAction,
@@ -78,19 +68,11 @@ const ACTIONS: Record<
   },
 };
 
-// ========================================
-// SHARED STYLES
-// ========================================
-
 const fieldClass =
   "w-full rounded-xl border border-[#16404D]/20 bg-soft px-4 py-3 text-sm text-ink outline-none focus:border-[#16404D]";
 
 const pagerButton =
   "rounded-full border border-[#16404D] px-5 py-2 text-xs uppercase tracking-[2px] text-[#16404D] transition hover:bg-soft disabled:cursor-not-allowed disabled:opacity-40";
-
-// ========================================
-// FORMATTING
-// ========================================
 
 const formatDateTime = (value: string) =>
   new Date(value).toLocaleString(undefined, {
@@ -98,7 +80,6 @@ const formatDateTime = (value: string) =>
     timeStyle: "short",
   });
 
-// "3 minutes ago", "yesterday"...
 const formatRelative = (value: string) => {
   const seconds = Math.round(
     (new Date(value).getTime() - Date.now()) /
@@ -132,8 +113,6 @@ const formatRelative = (value: string) => {
   return "just now";
 };
 
-// A readable name for the role key
-// stored on the entry.
 const formatRole = (role: string) =>
   role
     .split("_")
@@ -148,8 +127,6 @@ export default function ActivityLogsAdmin() {
   const [query, setQuery] =
     useState<ActivityLogQuery>(EMPTY_QUERY);
 
-  // The search box updates this at once;
-  // `query.search` follows after a pause.
   const [searchInput, setSearchInput] =
     useState("");
 
@@ -171,10 +148,6 @@ export default function ActivityLogsAdmin() {
     filters?.resources.find(
       (resource) => resource.key === key
     )?.label ?? key;
-
-  // ============================
-  // FETCH
-  // ============================
 
   useEffect(() => {
     getActivityLogFilters()
@@ -219,8 +192,6 @@ export default function ActivityLogsAdmin() {
         }
       });
 
-    // A slow older request must not
-    // overwrite a newer one.
     return () => {
       cancelled = true;
     };
@@ -242,8 +213,6 @@ export default function ActivityLogsAdmin() {
     return () => clearTimeout(timer);
   }, [searchInput]);
 
-  // Any filter change starts again from
-  // the first page.
   const setFilter = (
     field: Exclude<
       keyof ActivityLogQuery,
@@ -270,10 +239,6 @@ export default function ActivityLogsAdmin() {
     query.action !== "" ||
     query.from !== "" ||
     query.to !== "";
-
-  // ============================
-  // ROW PIECES
-  // ============================
 
   const actionBadge = (log: ActivityLog) => (
     <span
@@ -344,7 +309,6 @@ export default function ActivityLogsAdmin() {
     </button>
   );
 
-  // "Asha updated Blogs "Summer glow"".
   const sentence = (log: ActivityLog) => {
     const who =
       log.actorName || log.actorEmail;
@@ -361,10 +325,6 @@ export default function ActivityLogsAdmin() {
       ACTIONS[log.action].verb
     } ${resourceLabel(log.resource)}${what}.`;
   };
-
-  // ============================
-  // COLUMNS
-  // ============================
 
   const columns: TableColumn<ActivityLog>[] =
     [
@@ -402,10 +362,6 @@ export default function ActivityLogsAdmin() {
       },
     ];
 
-  // ============================
-  // UI
-  // ============================
-
   const firstShown = result
     ? (result.page - 1) * PAGE_SIZE + 1
     : 0;
@@ -416,7 +372,6 @@ export default function ActivityLogsAdmin() {
 
   return (
     <div>
-      {/* HEADER */}
 
       <div>
         <p className="text-xs uppercase tracking-[3px] text-[#16404D]">
@@ -434,8 +389,6 @@ export default function ActivityLogsAdmin() {
           and cannot be edited.
         </p>
       </div>
-
-      {/* FILTERS */}
 
       <div className="mt-10 rounded-3xl bg-surface p-5 shadow-sm">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
@@ -581,8 +534,6 @@ export default function ActivityLogsAdmin() {
         </div>
       </div>
 
-      {/* TABLE */}
-
       <CustomTable
         className="mt-6"
         columns={columns}
@@ -606,8 +557,6 @@ export default function ActivityLogsAdmin() {
         mobileTitle={actorCell}
         mobileBadge={actionBadge}
       />
-
-      {/* PAGINATION */}
 
       {result && result.pages > 1 && (
         <div className="mt-6 flex items-center justify-center gap-4">
@@ -650,10 +599,6 @@ export default function ActivityLogsAdmin() {
           </button>
         </div>
       )}
-
-      {/* ============================ */}
-      {/* DETAILS                      */}
-      {/* ============================ */}
 
       <DialogBox
         open={Boolean(selected)}

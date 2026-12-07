@@ -18,18 +18,6 @@ import {
 } from "../../services/content/contentService";
 import { uploadDocument, uploadImage } from "../../services/upload/uploadService";
 
-// ========================================
-// WEBSITE CONTENT
-//
-// One tab per website page. The form is
-// drawn from the shape of the API's
-// default content, so a field added there
-// shows up here without code changes:
-// text → input, multi-line text →
-// textarea, yes/no → switch, list → rows,
-// list of cards → repeatable cards.
-// ========================================
-
 const TABS: { key: string; label: string; page: string; description: string }[] = [
   { key: "general", label: "General", page: "/", description: "Organisation name, contact details and footer." },
   { key: "images", label: "Photos", page: "/", description: "Upload the hero, about and section photos used by the website." },
@@ -39,7 +27,6 @@ const TABS: { key: string; label: string; page: string; description: string }[] 
   { key: "contact", label: "Contact", page: "/contact", description: "Contact page copy and form guidance." },
 ];
 
-// Clearer names than the field keys give.
 const LABELS: Record<string, string> = {
   head: "Page header",
   brandName: "Logo name",
@@ -66,7 +53,6 @@ const HINTS: Record<string, string> = {
 
 const SITE_IMAGES: Record<string, string> = { hero: "community", about: "community", mission: "community", cta: "youth", gallery: "community" };
 
-// "heroEyebrow" → "Hero eyebrow"
 const humanize = (key: string) => {
   const words = key.replace(/([A-Z])/g, " $1").toLowerCase().trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
@@ -74,23 +60,15 @@ const humanize = (key: string) => {
 
 const labelFor = (key: string) => LABELS[key] ?? humanize(key);
 
-// Titles keep their line breaks, so they
-// get a box tall enough to type one.
 const isMultiline = (key: string, example: string) =>
   example.includes("\n") || example.length > 90 || /title|lead|paragraph|summary/i.test(key);
 
-// A blank entry shaped like the default's
-// first entry, for "Add".
 function blankLike(value: ContentValue): ContentValue {
   if (typeof value === "string") return "";
   if (typeof value === "boolean") return false;
   if (Array.isArray(value)) return [];
   return Object.fromEntries(Object.entries(value).map(([key, field]) => [key, blankLike(field)]));
 }
-
-// ========================================
-// FIELD
-// ========================================
 
 type FieldProps = {
   name: string;
@@ -105,12 +83,10 @@ function Field({ name, value, example, onChange, disabled, section }: FieldProps
   const label = labelFor(name);
   const hint = HINTS[name];
 
-  // Yes / no
   if (typeof example === "boolean") {
     return <Toggle checked={Boolean(value)} onChange={onChange} label={label} hint={hint} />;
   }
 
-  // Text
   if (typeof example === "string") {
     const text = typeof value === "string" ? value : "";
 
@@ -157,7 +133,6 @@ function Field({ name, value, example, onChange, disabled, section }: FieldProps
     );
   }
 
-  // List
   if (Array.isArray(example)) {
     const list = Array.isArray(value) ? value : [];
     const template = example[0] ?? "";
@@ -229,7 +204,6 @@ function Field({ name, value, example, onChange, disabled, section }: FieldProps
     );
   }
 
-  // Group, e.g. the page header
   const group = (value && typeof value === "object" && !Array.isArray(value) ? value : {}) as ContentSection;
   return (
     <fieldset className="rounded-xl border border-line p-4">
@@ -250,10 +224,6 @@ function Field({ name, value, example, onChange, disabled, section }: FieldProps
     </fieldset>
   );
 }
-
-// ========================================
-// PAGE
-// ========================================
 
 export default function ContentAdmin() {
   const allowed = usePermissions("content");

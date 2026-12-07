@@ -20,9 +20,6 @@ import UsersAdmin from "./pages/users/UsersAdmin";
 import CollectionAdmin from "./pages/community/CollectionAdmin";
 import SubmissionsAdmin from "./pages/community/SubmissionsAdmin";
 
-// A page inside the staff portal layout.
-// With `permission`, accounts whose role
-// lacks it see a "no access" note instead.
 function ProtectedPage({ permission, children }: { permission?: Permission; children: ReactNode }) {
   return (
     <ProtectedRoute>
@@ -66,7 +63,6 @@ export default function App() {
           />
         ))}
 
-        {/* "/" and unknown URLs: the first page the account can open. */}
         <Route
           path="*"
           element={

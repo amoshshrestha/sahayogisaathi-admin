@@ -45,10 +45,6 @@ import {
   validate,
 } from "../../utils/validation";
 
-// ========================================
-// FORM DEFAULTS
-// ========================================
-
 const EMPTY_FORM: RolePayload = {
   name: "",
   description: "",
@@ -65,10 +61,6 @@ const ACTION_LABELS: Record<
   delete: "Delete",
 };
 
-// ========================================
-// SHARED STYLES
-// ========================================
-
 const inputClass =
   "w-full rounded-xl border border-[#16404D]/20 bg-soft px-4 py-3 text-sm outline-none focus:border-[#16404D] disabled:cursor-not-allowed disabled:opacity-60";
 
@@ -80,8 +72,6 @@ const permissionOf = (
   action: PermissionAction
 ): Permission => `${resource}.${action}`;
 
-// Resources in catalog order, bucketed
-// under their group heading.
 const groupResources = (
   resources: PermissionResource[]
 ) => {
@@ -126,8 +116,6 @@ export default function RolesAdmin() {
   const [form, setForm] =
     useState<RolePayload>(EMPTY_FORM);
 
-  // The role open in the dialog. Null
-  // while adding a new one.
   const [openRole, setOpenRole] =
     useState<Role | null>(null);
 
@@ -142,10 +130,6 @@ export default function RolesAdmin() {
 
   const [deleting, setDeleting] =
     useState(false);
-
-  // ============================
-  // FETCH
-  // ============================
 
   const fetchRoles = async () => {
     try {
@@ -180,14 +164,6 @@ export default function RolesAdmin() {
     fetchRoles();
   }, []);
 
-  // ============================
-  // WHAT THIS ACCOUNT MAY CHANGE
-  //
-  // Mirrors the API's rules, so the
-  // dialog never offers a change that
-  // would be refused.
-  // ============================
-
   const isOwnRole = (role: Role) =>
     role.key === session?.role;
 
@@ -201,15 +177,10 @@ export default function RolesAdmin() {
     !role.isSystem &&
     role.userCount === 0;
 
-  // Read-only when viewing a role this
-  // account cannot change.
   const readOnly = openRole
     ? !canEdit(openRole)
     : !allowed.create;
 
-  // Nobody grants what they do not hold.
-  // Already-granted boxes stay usable so
-  // they can still be removed.
   const canToggle = (
     permission: Permission
   ) =>
@@ -217,10 +188,6 @@ export default function RolesAdmin() {
     (isSuperAdmin ||
       myPermissions.includes(permission) ||
       form.permissions.includes(permission));
-
-  // ============================
-  // FORM
-  // ============================
 
   const openAddForm = () => {
     setForm(EMPTY_FORM);
@@ -245,10 +212,6 @@ export default function RolesAdmin() {
     setOpenRole(null);
   };
 
-  // Create, update and delete are useless
-  // without view, so ticking one of them
-  // ticks view, and unticking view clears
-  // the rest of the row.
   const setChecked = (
     list: Permission[],
     resource: PermissionResource,
@@ -308,8 +271,6 @@ export default function RolesAdmin() {
     }));
   };
 
-  // Every action this account may toggle
-  // in one row, or one column.
   const toggleMany = (
     cells: [
       PermissionResource,
@@ -368,10 +329,6 @@ export default function RolesAdmin() {
       )
     );
 
-  // ============================
-  // SAVE
-  // ============================
-
   const handleSubmit = async () => {
     const error = validate(form, {
       name: ["Name", [required(), maxLength(60)]],
@@ -417,10 +374,6 @@ export default function RolesAdmin() {
 
       await fetchRoles();
 
-      // The sidebar of anyone signed in
-      // with this role changes on their
-      // next load; refresh our own now in
-      // case it is ours.
       refreshAdminSession().catch(() => {});
     } catch (error) {
       console.error(
@@ -438,10 +391,6 @@ export default function RolesAdmin() {
       setSaving(false);
     }
   };
-
-  // ============================
-  // DELETE
-  // ============================
 
   const confirmDelete = async () => {
     if (!roleToDelete) {
@@ -476,10 +425,6 @@ export default function RolesAdmin() {
       setDeleting(false);
     }
   };
-
-  // ============================
-  // ROLE CARD
-  // ============================
 
   const totalPermissions =
     catalog?.resources.reduce(
@@ -605,10 +550,6 @@ export default function RolesAdmin() {
       </article>
     );
   };
-
-  // ============================
-  // PERMISSION GRID
-  // ============================
 
   const renderGrid = () => {
     if (!catalog) {
@@ -793,10 +734,6 @@ export default function RolesAdmin() {
     );
   };
 
-  // ============================
-  // UI
-  // ============================
-
   const dialogTitle = openRole
     ? readOnly
       ? openRole.name
@@ -813,7 +750,6 @@ export default function RolesAdmin() {
 
   return (
     <div>
-      {/* HEADER */}
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -843,8 +779,6 @@ export default function RolesAdmin() {
         )}
       </div>
 
-      {/* ROLES */}
-
       {loading ? (
         <div className="mt-10 flex items-center justify-center gap-3 rounded-3xl bg-surface py-14 text-muted shadow-sm">
           <LoadingSpinner size="sm" />
@@ -855,10 +789,6 @@ export default function RolesAdmin() {
           {roles.map(renderCard)}
         </div>
       )}
-
-      {/* ============================ */}
-      {/* ADD / EDIT / VIEW            */}
-      {/* ============================ */}
 
       <DialogBox
         open={formOpen}
@@ -933,10 +863,6 @@ export default function RolesAdmin() {
           {renderGrid()}
         </div>
       </DialogBox>
-
-      {/* ============================ */}
-      {/* DELETE CONFIRMATION          */}
-      {/* ============================ */}
 
       <DialogBox
         open={Boolean(roleToDelete)}

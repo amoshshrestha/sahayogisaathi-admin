@@ -1,11 +1,3 @@
-// ========================================
-// NAVIGATION
-//
-// The sidebar, top to bottom, grouped as
-// in the staff portal design. Each link
-// is hidden from accounts without its
-// permission; the API enforces the same.
-// ========================================
 
 import type { Permission } from "../services/auth/auth.types";
 
@@ -72,19 +64,10 @@ export const navigation: NavSection[] = [
 const allowedFor = (permissions: Permission[]) => (link: NavLinkItem) =>
   !link.permission || permissions.includes(link.permission);
 
-// The sidebar for one account: links it
-// lacks the permission for are dropped,
-// and so is a section left empty.
 export const visibleNavigation = (permissions: Permission[]): NavSection[] =>
   navigation
     .map((section) => ({ ...section, links: section.links.filter(allowedFor(permissions)) }))
     .filter((section) => section.links.length > 0);
-
-// ========================================
-// QUICK LINKS
-//
-// The shortcuts in the top bar.
-// ========================================
 
 export const quickLinks: NavLinkItem[] = [
   { label: "Dashboard", path: "/dashboard", permission: "dashboard.view" },
@@ -97,7 +80,5 @@ export const quickLinks: NavLinkItem[] = [
 export const visibleQuickLinks = (permissions: Permission[]): NavLinkItem[] =>
   quickLinks.filter(allowedFor(permissions));
 
-// "/" and unknown URLs: the first page
-// this account can open.
 export const homePath = (permissions: Permission[]): string =>
   visibleNavigation(permissions)[0]?.links[0]?.path ?? "/dashboard";

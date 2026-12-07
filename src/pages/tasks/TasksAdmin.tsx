@@ -68,9 +68,6 @@ export default function TasksAdmin() {
 
   useEffect(() => {
     getOwners().then(setOwners).catch(() => setOwners([]));
-    // For linking a task to an enquiry;
-    // accounts without enquiry access
-    // simply get no list.
     getEnquiries().then(setEnquiries).catch(() => setEnquiries([]));
   }, []);
 

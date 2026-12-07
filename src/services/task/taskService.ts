@@ -17,7 +17,6 @@ export type Task = {
 
 export type TaskPayload = {
   title: string;
-  // "2026-10-14" or "" for no deadline.
   dueDate: string;
   priority: TaskPriority;
   assignee: string;

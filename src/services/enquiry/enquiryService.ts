@@ -1,13 +1,5 @@
 import api from "../base/api";
 
-// ========================================
-// ENQUIRIES
-//
-// Created by the website contact form
-// (or by staff for a phone enquiry) and
-// worked through New → Closed.
-// ========================================
-
 export const ENQUIRY_TYPES = [
   "General enquiry",
   "Program enquiry",
@@ -63,9 +55,6 @@ export type EnquiryUpdatePayload = Partial<{
   type: EnquiryType;
 }>;
 
-// Fired after the portal changes an
-// enquiry, so the sidebar badge refreshes
-// at once instead of on its next poll.
 export const ENQUIRIES_CHANGED_EVENT = "enquiries:changed";
 
 const notifyChanged = () => window.dispatchEvent(new Event(ENQUIRIES_CHANGED_EVENT));
@@ -75,8 +64,6 @@ export async function getEnquiries(filters: EnquiryFilters = {}) {
   return response.data;
 }
 
-// Staff an enquiry or task can be
-// assigned to.
 export async function getOwners() {
   const response = await api.get<Owner[]>("/api/enquiries/owners");
   return response.data;
