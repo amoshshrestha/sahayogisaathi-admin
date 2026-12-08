@@ -1,85 +1,14 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
-import {
-  ArrowLeft,
-  BarChart3,
-  CalendarDays,
-  HeartHandshake,
-  Images,
-  HandHeart,
-  ChartNoAxesCombined,
-  ClipboardList,
-  FileText,
-  History,
-  Inbox,
-  KeyRound,
-  LayoutDashboard,
-  Scale,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
 
+import Sidebar, { type Badges } from "../components/Sidebar";
 import Topbar from "../components/Topbar";
-import { appConfig } from "../config/appConfig";
-import { visibleNavigation, type NavIcon, type NavLinkItem } from "../config/navigation";
+import { visibleNavigation } from "../config/navigation";
 import { useAdminSession } from "../hooks/useAuth";
 import { usePendingCount } from "../hooks/usePendingCount";
 import { logoutAdmin, refreshAdminSession } from "../services/auth/authService";
 import { ENQUIRIES_CHANGED_EVENT, getPendingEnquiryCount } from "../services/enquiry/enquiryService";
-
-const ICONS: Record<NavIcon, LucideIcon> = {
-  dashboard: LayoutDashboard,
-  enquiries: Inbox,
-  tasks: ClipboardList,
-  programs: HeartHandshake,
-  events: CalendarDays,
-  impact: ChartNoAxesCombined,
-  gallery: Images,
-  volunteers: HandHeart,
-  donations: HeartHandshake,
-  content: FileText,
-  legal: Scale,
-  users: Users,
-  roles: KeyRound,
-  logs: History,
-};
-
-type Badges = Record<string, number>;
-
-function SidebarLink({ link, badge = 0 }: { link: NavLinkItem; badge?: number }) {
-  const Icon = (link.icon && ICONS[link.icon]) || BarChart3;
-
-  return (
-    <NavLink
-      to={link.path}
-      className={({ isActive }) =>
-        `mb-0.5 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition ${
-          isActive ? "bg-navy-2 text-white" : "text-[#d9e9e5] hover:bg-white/5 hover:text-white"
-        }`
-      }
-    >
-      <Icon className="h-[17px] w-[17px] shrink-0" strokeWidth={1.8} />
-      <span className="flex-1">{link.label}</span>
-      {badge > 0 && (
-        <span
-          aria-label={`${badge} new`}
-          className="min-w-5 rounded-full bg-[#A6CDC6] px-[7px] py-px text-center text-[10px] text-[#16404D]"
-        >
-          {badge > 99 ? "99+" : badge}
-        </span>
-      )}
-    </NavLink>
-  );
-}
-
-const initialsOf = (name: string) =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("") || "?";
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
@@ -101,7 +30,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     setDrawerOpen(false);
   }, [pathname]);
 
-  const sections = visibleNavigation(session?.permissions ?? []);
+  const items = visibleNavigation(session?.permissions ?? []);
 
   const newEnquiries = usePendingCount(
     getPendingEnquiryCount,
@@ -116,60 +45,10 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     navigate("/login");
   };
 
-  const sidebar = (
-    <aside
-      className={`fixed inset-y-0 left-0 z-60 flex w-[250px] flex-col bg-navy text-[#d9e9e5] transition-transform duration-300 md:sticky md:top-0 md:z-auto md:h-screen md:w-60 md:translate-x-0 ${
-        drawerOpen ? "translate-x-0" : "-translate-x-full"
-      }`}
-    >
-      <div className="flex h-[68px] shrink-0 items-center gap-2.5 border-b border-white/10 px-[18px] font-display text-[15px] font-bold text-white">
-        <span className="relative grid h-8 w-8 place-items-center rounded-[10px_10px_10px_4px] border border-[#A6CDC6] text-[13px]">
-          S
-        </span>
-        Sahayogi Sathi
-      </div>
-
-      <nav className="flex-1 overflow-y-auto px-2.5 pb-4" aria-label="Staff portal">
-        {sections.map((section) => (
-          <div key={section.label}>
-            <h6 className="mx-2 mt-[22px] mb-2.5 text-[10px] font-semibold tracking-[.14em] text-[#a9c4c0] uppercase">
-              {section.label}
-            </h6>
-            {section.links.map((link) => (
-              <SidebarLink key={link.path} link={link} badge={badges[link.path]} />
-            ))}
-          </div>
-        ))}
-      </nav>
-
-      <a
-        className="mx-2.5 mb-3 flex items-center gap-2 px-3 py-2 text-xs text-[#b9d2cd] transition hover:text-white"
-        href={appConfig.siteUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        View website
-      </a>
-
-      {session && (
-        <div className="flex items-center gap-2.5 border-t border-white/10 px-[18px] py-4">
-          <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#dceee9] text-xs font-bold text-[#16404D]">
-            {initialsOf(session.name)}
-          </span>
-          <div className="min-w-0">
-            <b className="block truncate text-[13px] text-white">{session.name}</b>
-            <small className="block truncate text-[11px]">{session.roleName ?? session.role}</small>
-          </div>
-        </div>
-      )}
-    </aside>
-  );
-
   return (
     <main className="min-h-screen bg-soft text-ink md:bg-[linear-gradient(90deg,var(--navy)_240px,var(--soft)_240px)]">
       <div className="flex min-h-screen">
-        {sidebar}
+        <Sidebar items={items} badges={badges} open={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
         <div
           aria-hidden="true"
@@ -180,7 +59,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         />
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <Topbar session={session} onLogout={logout} onOpenMenu={() => setDrawerOpen(true)} />
+          <Topbar session={session} items={items} badges={badges} onLogout={logout} onOpenMenu={() => setDrawerOpen(true)} />
 
           <section className="min-w-0 flex-1 px-4 pt-5 pb-10 md:px-7 md:pt-6 md:pb-12">{children}</section>
         </div>

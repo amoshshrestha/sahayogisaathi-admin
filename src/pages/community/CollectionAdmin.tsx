@@ -3,7 +3,9 @@ import { toast } from 'react-toastify';
 import { Plus, Save, Trash2, X } from 'lucide-react';
 import CustomTable, { type TableColumn } from '../../components/CustomTable';
 import DialogBox from '../../components/DialogBox';
-import { PageHeader, Pill, inputClass, panelClass, primaryButton, secondaryButton } from '../../components/ui';
+import { PageHeader, Pill, UploadField, inputClass, panelClass, primaryButton, secondaryButton } from '../../components/ui';
+import { mediaUrl } from '../../config/appConfig';
+import { uploadImage } from '../../services/upload/uploadService';
 import { usePermissions } from '../../hooks/useAuth';
 import api, { getApiErrorMessage } from '../../services/base/api';
 
@@ -65,7 +67,7 @@ export default function CollectionAdmin({ kind }: { kind: Kind }) {
   };
 
   const columns: TableColumn<Item>[] = [
-    { key: 'title', header: 'Title', render: (row) => <span className="font-semibold text-ink">{row.title}<small className="block text-[11px] font-normal text-muted">/{row.slug}</small></span> },
+    { key: 'title', header: 'Title', render: (row) => <span className="flex items-center gap-3">{row.image ? <img src={mediaUrl(row.image)} alt="" className="h-10 w-14 shrink-0 rounded-md border border-line object-cover" /> : <span className="h-10 w-14 shrink-0 rounded-md border border-dashed border-line" />}<span className="font-semibold text-ink">{row.title}<small className="block text-[11px] font-normal text-muted">/{row.slug}</small></span></span> },
     { key: 'category', header: 'Category', render: (row) => row.category || '—' },
     ...(kind === 'events' ? [{ key: 'date', header: 'Date', render: (row: Item) => row.date || '—' }] : []),
     { key: 'published', header: 'Visibility', render: (row) => <Pill tone={row.published ? 'green' : 'amber'}>{row.published ? 'Published' : 'Draft'}</Pill> },
@@ -81,7 +83,7 @@ export default function CollectionAdmin({ kind }: { kind: Kind }) {
         <label className="text-xs font-semibold text-ink">Title<input required className={`${inputClass} mt-1.5`} value={draft.title} onChange={(e) => { update('title', e.target.value); if (!editing && !draft.slug) update('slug', slugify(e.target.value)); }} /></label>
         <label className="text-xs font-semibold text-ink">URL slug<input required className={`${inputClass} mt-1.5`} value={draft.slug} onChange={(e) => update('slug', slugify(e.target.value))} /></label>
         <label className="text-xs font-semibold text-ink">Category<input className={`${inputClass} mt-1.5`} value={draft.category} onChange={(e) => update('category', e.target.value)} /></label>
-        <label className="text-xs font-semibold text-ink">Image URL<input className={`${inputClass} mt-1.5`} value={draft.image} onChange={(e) => update('image', e.target.value)} placeholder="https://… or /images/photo.jpg" /></label>
+        <div className="text-xs font-semibold text-ink md:col-span-2"><span className="mb-1.5 block">{kind === 'gallery' ? 'Photo' : 'Image'}</span><UploadField value={draft.image} onChange={(value) => update('image', value)} upload={uploadImage} accept="image/*" placeholder="Upload a photo, or paste /images/… or https://…" preview={{}} /></div>
         {kind === 'events' && <label className="text-xs font-semibold text-ink">Event date<input className={`${inputClass} mt-1.5`} value={draft.date} onChange={(e) => update('date', e.target.value)} placeholder="e.g. 12 December 2026" /></label>}
         {kind === 'events' && <label className="text-xs font-semibold text-ink">Location<input className={`${inputClass} mt-1.5`} value={draft.location} onChange={(e) => update('location', e.target.value)} /></label>}
         <label className="text-xs font-semibold text-ink md:col-span-2">Short summary<textarea rows={2} className={`${inputClass} mt-1.5`} value={draft.summary} onChange={(e) => update('summary', e.target.value)} /></label>

@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import { toast } from "react-toastify";
 
+import { mediaUrl } from "../config/appConfig";
 import { getApiErrorMessage } from "../services/base/api";
 import LoadingSpinner from "./LoadingSpinner";
 
@@ -147,7 +148,7 @@ export function UploadField({
       />
       {preview !== false && preview && shown && (
         <div className="mt-2 flex items-center gap-3">
-          <img src={shown} alt="" className="h-16 w-24 rounded-md border border-line object-cover" />
+          <img src={mediaUrl(shown)} alt="" className="h-16 w-24 rounded-md border border-line bg-soft object-contain" />
           {!value && <span className="text-xs text-muted">Using the photo the website ships with</span>}
         </div>
       )}
