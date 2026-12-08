@@ -233,7 +233,6 @@ export default function EnquiriesAdmin() {
   return (
     <>
       <PageHeader
-        crumb="Enquiries"
         title="Enquiries"
         description="Messages from the website contact form, and enquiries logged by staff."
         action={
@@ -407,7 +406,6 @@ export default function EnquiriesAdmin() {
       <DialogBox
         open={manualOpen}
         onClose={() => setManualOpen(false)}
-        eyebrow="Enquiries"
         title="New enquiry"
         description="Log a phone, email or walk-in enquiry."
         onSubmit={saveManual}

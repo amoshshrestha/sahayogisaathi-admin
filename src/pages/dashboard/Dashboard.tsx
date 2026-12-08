@@ -84,7 +84,7 @@ export default function Dashboard() {
   if (loading || !data) {
     return (
       <>
-        <PageHeader crumb="Dashboard" title="Dashboard" />
+        <PageHeader title="Dashboard" />
         <div className="flex justify-center py-20 text-[#16404D]">
           {loading ? <LoadingSpinner size="lg" label="Loading" /> : <p className="text-muted">No data.</p>}
         </div>
@@ -110,7 +110,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <PageHeader crumb="Dashboard" title={`Welcome back${session ? `, ${session.name.split(" ")[0]}` : ""}`} />
+      <PageHeader title={`Welcome back${session ? `, ${session.name.split(" ")[0]}` : ""}`} />
 
       <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
         <Stat to="/volunteers" icon={HandHeart} tone="bg-[#eaf3f0] text-[#16404D] dark:bg-[#16404D]/25 dark:text-[#92d5b7]" label="New volunteer applications" value={stats.newVolunteers} note="Awaiting review" />

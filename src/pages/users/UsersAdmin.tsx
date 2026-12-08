@@ -561,11 +561,7 @@ export default function UsersAdmin() {
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-[3px] text-[#16404D]">
-            Management
-          </p>
-
-          <h1 className="mt-2 font-display text-4xl text-[#16404D] md:text-5xl">
+          <h1 className="font-display text-4xl text-[#16404D] md:text-5xl">
             Admin Users
           </h1>
 
@@ -605,7 +601,6 @@ export default function UsersAdmin() {
       <DialogBox
         open={formOpen}
         onClose={closeForm}
-        eyebrow="Management"
         title={
           editingId ? "Edit Admin User" : "Add Admin User"
         }
@@ -723,7 +718,6 @@ export default function UsersAdmin() {
       <DialogBox
         open={Boolean(userForPassword)}
         onClose={closePasswordForm}
-        eyebrow="Management"
         title="Change Password"
         description={
           userForPassword
@@ -781,7 +775,6 @@ export default function UsersAdmin() {
         onClose={() =>
           setUserToDelete(null)
         }
-        eyebrow="Confirm"
         title="Delete admin user?"
         description={
           userToDelete

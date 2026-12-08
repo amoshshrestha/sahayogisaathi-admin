@@ -76,7 +76,7 @@ export default function CollectionAdmin({ kind }: { kind: Kind }) {
   ];
 
   return <>
-    <PageHeader crumb={config.title} title={config.title} description={config.description} action={permission.create ? <button className={primaryButton} onClick={startNew}><Plus size={16} /> Add {config.singular}</button> : undefined} />
+    <PageHeader title={config.title} description={config.description} action={permission.create ? <button className={primaryButton} onClick={startNew}><Plus size={16} /> Add {config.singular}</button> : undefined} />
     {formOpen && <form onSubmit={save} className={`${panelClass} mb-4 p-5`}>
       <div className="mb-4 flex items-center justify-between"><h2 className="font-display text-base font-semibold text-ink">{editing ? `Edit ${config.singular}` : `Add ${config.singular}`}</h2><button type="button" className="text-muted hover:text-ink" onClick={() => { setFormOpen(false); setEditing(null); }} aria-label="Close"><X size={18} /></button></div>
       <div className="grid gap-3 md:grid-cols-2">
@@ -93,7 +93,7 @@ export default function CollectionAdmin({ kind }: { kind: Kind }) {
       <div className="mt-4 flex flex-wrap gap-5"><label className="flex items-center gap-2 text-xs text-ink"><input type="checkbox" checked={draft.featured} onChange={(e) => update('featured', e.target.checked)} /> Featured</label><label className="flex items-center gap-2 text-xs text-ink"><input type="checkbox" checked={draft.published} onChange={(e) => update('published', e.target.checked)} /> Published on website</label></div>
       <div className="mt-5 flex gap-2"><button className={primaryButton} disabled={saving}><Save size={15} />{saving ? 'Saving…' : 'Save item'}</button><button type="button" className={secondaryButton} onClick={() => { setFormOpen(false); setEditing(null); }}>Cancel</button></div>
     </form>}
-    <div className={panelClass}><div className="flex items-center justify-between border-b border-line px-4 py-3"><b className="text-sm text-ink">All {config.title.toLowerCase()}</b><span className="text-xs text-muted">{items.length} total</span></div><CustomTable columns={columns} rows={items} rowKey={(row) => row._id} loading={loading} emptyTitle={`No ${config.title.toLowerCase()} yet`} emptyMessage="Add your first item to publish it on the website." minWidth="780px" /></div>
+    <div className={panelClass}><CustomTable columns={columns} rows={items} rowKey={(row) => row._id} loading={loading} emptyTitle={`No ${config.title.toLowerCase()} yet`} emptyMessage="Add your first item to publish it on the website." minWidth="780px" /></div>
     {toDelete && <DialogBox open title="Delete this item?" description={`“${toDelete.title}” will be permanently removed.`} confirmLabel={deleting ? 'Deleting…' : 'Delete'} onConfirm={remove} onClose={() => setToDelete(null)} destructive submitting={deleting}><p className="text-sm text-muted">This action cannot be undone.</p></DialogBox>}
   </>;
 }

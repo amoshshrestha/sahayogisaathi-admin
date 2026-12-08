@@ -66,7 +66,7 @@ export default function LegalPagesAdmin() {
 
   return (
     <>
-      <PageHeader crumb="Legal pages" title="Legal pages" description="Privacy and Disclaimer, linked from the website footer." />
+      <PageHeader title="Legal pages" description="Privacy and Disclaimer, linked from the website footer." />
 
       <div className="grid gap-4 lg:grid-cols-[220px_1fr]">
         <div className={`${panelClass} h-fit p-2`}>

@@ -374,11 +374,7 @@ export default function ActivityLogsAdmin() {
     <div>
 
       <div>
-        <p className="text-xs uppercase tracking-[3px] text-[#16404D]">
-          Management
-        </p>
-
-        <h1 className="mt-2 font-display text-4xl text-[#16404D] md:text-5xl">
+        <h1 className="font-display text-4xl text-[#16404D] md:text-5xl">
           Activity Logs
         </h1>
 
@@ -603,7 +599,6 @@ export default function ActivityLogsAdmin() {
       <DialogBox
         open={Boolean(selected)}
         onClose={() => setSelected(null)}
-        eyebrow="Activity"
         title={
           selected
             ? ACTIONS[selected.action].label

@@ -753,11 +753,7 @@ export default function RolesAdmin() {
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-[3px] text-[#16404D]">
-            Management
-          </p>
-
-          <h1 className="mt-2 font-display text-4xl text-[#16404D] md:text-5xl">
+          <h1 className="font-display text-4xl text-[#16404D] md:text-5xl">
             Roles & Permissions
           </h1>
 
@@ -793,7 +789,6 @@ export default function RolesAdmin() {
       <DialogBox
         open={formOpen}
         onClose={closeForm}
-        eyebrow="Roles & Permissions"
         title={dialogTitle}
         description={dialogDescription}
         size="xl"
@@ -867,7 +862,6 @@ export default function RolesAdmin() {
       <DialogBox
         open={Boolean(roleToDelete)}
         onClose={() => setRoleToDelete(null)}
-        eyebrow="Confirm"
         title="Delete role?"
         description={
           roleToDelete

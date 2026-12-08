@@ -17,20 +17,17 @@ export const secondaryButton =
 export const panelClass = "rounded-xl border border-line bg-surface";
 
 export function PageHeader({
-  crumb,
   title,
   description,
   action,
 }: {
-  crumb: string;
   title: string;
   description?: string;
   action?: ReactNode;
 }) {
   return (
     <>
-      <div className="text-[11px] text-muted">Sahayogi Sathi / {crumb}</div>
-      <div className="mt-1.5 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-[1.75rem] font-medium tracking-tight text-ink">{title}</h1>
           {description && <p className="mt-1 max-w-2xl text-sm text-muted">{description}</p>}

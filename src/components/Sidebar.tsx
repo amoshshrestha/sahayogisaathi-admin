@@ -148,10 +148,7 @@ export default function Sidebar({
     >
       <div className="flex h-16 shrink-0 items-center gap-2.5 border-b border-white/10 px-[18px] font-display text-[15px] font-bold text-white">
         <span className="relative grid h-8 w-8 place-items-center rounded-[10px_10px_10px_4px] border border-[#A6CDC6] text-[13px]">S</span>
-        <span className="flex-1">
-          Sahayogi Sathi
-          <small className="block text-[10px] font-medium tracking-[.14em] text-[#a9c4c0] uppercase">Staff portal</small>
-        </span>
+        <span className="flex-1">Sahayogi Sathi</span>
         <button type="button" onClick={onClose} aria-label="Close menu" className="rounded-md p-1.5 text-[#a9c4c0] hover:bg-white/10 hover:text-white md:hidden">
           <X className="h-4 w-4" />
         </button>

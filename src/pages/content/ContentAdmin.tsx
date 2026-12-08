@@ -432,7 +432,7 @@ export default function ContentAdmin() {
   if (!draft || !defaults || !saved) {
     return (
       <>
-        <PageHeader crumb="Website content" title="Website content" />
+        <PageHeader title="Website content" />
         <div className="flex justify-center py-20 text-[#16404D]">
           <LoadingSpinner size="lg" label="Loading" />
         </div>
@@ -476,7 +476,6 @@ export default function ContentAdmin() {
   return (
     <>
       <PageHeader
-        crumb="Website content"
         title="Website content"
         description="The text and photos on every page of the website. Each tab saves on its own."
         action={

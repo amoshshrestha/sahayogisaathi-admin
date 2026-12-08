@@ -140,7 +140,6 @@ export default function TasksAdmin() {
   return (
     <>
       <PageHeader
-        crumb="Tasks"
         title="Tasks"
         description="Follow-ups for enquiries and website work."
         action={
@@ -229,7 +228,6 @@ export default function TasksAdmin() {
       <DialogBox
         open={formOpen}
         onClose={() => setFormOpen(false)}
-        eyebrow="Tasks"
         title={editingId ? "Edit task" : "New task"}
         onSubmit={save}
         confirmLabel={editingId ? "Save changes" : "Add task"}
